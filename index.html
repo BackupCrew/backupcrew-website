@@ -1345,7 +1345,11 @@ dialog.words{border:0;border-radius:18px;padding:18px;width:min(420px,calc(100% 
     });
     vid.addEventListener("error", cssIntro);
     // Subtitles for the spoken words (start, end in seconds)
-    var CAPS = [];
+    var CAPS = [
+      [0.55, 3.3, "Someone\u2019s getting bullied and needs help."],
+      [3.95, 5.0, "Call in the crew!"],
+      [5.0, 7.0, "We have a new mission."]
+    ];
     var cap = $("intro-cap"), capNow = -1;
     vid.addEventListener("timeupdate", function(){
       if (!cap) return; var tt = vid.currentTime, k = -1;
