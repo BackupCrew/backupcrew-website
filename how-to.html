@@ -31,6 +31,26 @@
   .toc a{margin-right:14px;white-space:nowrap}
   footer{margin-top:48px;color:#5A6482;font-size:14px}
   @media (max-width:600px){.step,.two{grid-template-columns:1fr}.step img{max-width:240px;margin:0 auto;display:block}}
+
+  .watch{background:#fff;border-radius:18px;padding:22px;margin:18px 0 8px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+  .phone{position:relative;width:270px;aspect-ratio:390/844;border-radius:40px;background:#18203A;padding:10px;box-shadow:0 18px 40px rgba(24,32,58,.25)}
+  .screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#F2F5FB}
+  .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+  .screen img.on{opacity:1}
+  .tap{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(43,95,240,.35);border:3px solid #2B5FF0;opacity:0;pointer-events:none}
+  .tap.go{animation:tap 1.1s ease-out forwards}
+  @keyframes tap{0%{opacity:0;transform:scale(1.6)}35%{opacity:1;transform:scale(.8)}55%{transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+  .wtext .stepn{color:#5A6482;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+  .wtext p.cap{font-size:20px;line-height:1.4;font-weight:700;margin:8px 0 18px;min-height:3.8em}
+  .ctrls{display:flex;gap:10px;flex-wrap:wrap}
+  .ctrls button{font:inherit;font-weight:700;border:2px solid #18203A;background:#fff;color:#18203A;border-radius:999px;padding:8px 16px;cursor:pointer}
+  .ctrls button.main{background:#2B5FF0;border-color:#2B5FF0;color:#fff}
+  .dots{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+  .dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#D5DBEA;cursor:pointer}
+  .dots button.on{background:#2B5FF0;width:24px;border-radius:6px}
+  .wnote{color:#5A6482;font-size:14px;margin:0 0 4px}
+  @media (max-width:600px){.watch{grid-template-columns:1fr;justify-items:center;text-align:center}.ctrls,.dots{justify-content:center}.phone{width:240px}}
+  @media (prefers-reduced-motion:reduce){.screen img{transition:none}.tap.go{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -41,7 +61,24 @@
 </header>
 <p class="sub">Someone getting bullied in the comments? Here's how to call in backup and how to show up for someone else.</p>
 
-<p class="toc"><a href="#get">Get the app</a> <a href="#call">Call in backup</a> <a href="#show">Show up</a> <a href="#levels">Levels</a> <a href="#rank">Ranks and stickers</a> <a href="#safe">Stay safe</a></p>
+<p class="toc"><a href="#watch">Watch how it works</a> <a href="#get">Get the app</a> <a href="#call">Call in backup</a> <a href="#show">Show up</a> <a href="#levels">Levels</a> <a href="#rank">Ranks and stickers</a> <a href="#safe">Stay safe</a></p>
+
+
+<h2 id="watch">Watch how it works</h2>
+<div class="watch" aria-roledescription="carousel" aria-label="How to use Backup Crew, step by step">
+  <div class="phone"><div class="screen" id="w-screen"><div class="tap" id="w-tap"></div></div></div>
+  <div class="wtext">
+    <div class="stepn" id="w-n">Step 1 of 13</div>
+    <p class="cap" id="w-cap" aria-live="polite"></p>
+    <div class="ctrls">
+      <button type="button" id="w-prev" aria-label="Previous step">&#8592; Back</button>
+      <button type="button" class="main" id="w-play">Pause</button>
+      <button type="button" id="w-next" aria-label="Next step">Next &#8594;</button>
+    </div>
+    <div class="dots" id="w-dots"></div>
+  </div>
+</div>
+<p class="wnote">The circle shows where to tap. Example missions shown; Mission alerts is in the phone apps.</p>
 
 <h2 id="get">Get the app</h2>
 <div class="two">
@@ -147,5 +184,37 @@
   Questions? Email <a href="mailto:backupcrew4u@gmail.com">backupcrew4u@gmail.com</a> · <a href="privacy.html">Privacy policy</a> · <a href="child-safety.html">Child safety</a>
 </footer>
 </main>
+<script>
+(function(){
+  var F = [{"i": "howto/anim/01-home.webp", "c": "Open the app and tap Active missions to see who needs backup.", "t": [73.6, 50.0]}, {"i": "howto/anim/02-missions.webp", "c": "Pick a mission and tap the link. It takes you out of Backup Crew to the real post.", "t": [50.0, 50.1]}, {"i": "howto/anim/03-post.webp", "c": "Leave a supportive comment on the post. Talk about the post, never the bullies.", "t": [91.9, 93.4]}, {"i": "howto/anim/04-back.webp", "c": "Come back to Backup Crew and tap I commented on the post.", "t": [36.9, 49.9]}, {"i": "howto/anim/05-counted.webp", "c": "Your comment counts. The crew number goes up and you earn toward your next rank.", "t": null}, {"i": "howto/anim/06-needwords.webp", "c": "Not sure what to say? Tap Need words? on any mission.", "t": [25.3, 50.0]}, {"i": "howto/anim/07-words.webp", "c": "Copy a suggestion, or tap Another for a new one.", "t": [40.0, 54.1]}, {"i": "howto/anim/08a-form.webp", "c": "See someone being bullied? Tap Call in backup, paste the post link and pick the platform.", "t": [50.0, 38.1]}, {"i": "howto/anim/08b-level.webp", "c": "Pick how bad it is. The worse the bullying, the bigger the crew member who shows up.", "t": [50.0, 50.0]}, {"i": "howto/anim/08-call.webp", "c": "Add a few words about what is going on (no names), then tap Call in backup.", "t": [50.0, 50.0]}, {"i": "howto/anim/09-review.webp", "c": "A moderator checks every post before it goes live. No names or personal info, ever.", "t": null}, {"i": "howto/anim/10-alerts.webp", "c": "In the app, turn on Mission alerts to get a notification when someone needs backup.", "t": [50.0, 49.9]}, {"i": "howto/anim/11-on.webp", "c": "You are all set. Thanks for having their back!", "t": null}];
+  var scr = document.getElementById("w-screen"), tap = document.getElementById("w-tap"), cap = document.getElementById("w-cap"),
+      num = document.getElementById("w-n"), play = document.getElementById("w-play"), dots = document.getElementById("w-dots");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var imgs = F.map(function(f, k){ var im = document.createElement("img"); im.alt = f.c; im.decoding = "async"; if (k < 2) im.src = f.i; scr.insertBefore(im, tap); return im; });
+  F.forEach(function(f, k){ var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Step " + (k+1)); d.onclick = function(){ go(k, true); }; dots.append(d); });
+  var cur = -1, timer = null, tapTimer = null, playing = !reduce;
+  function load(k){ if (F[k] && !imgs[k].src) imgs[k].src = F[k].i; }
+  function go(k, user){
+    k = (k + F.length) % F.length;
+    if (cur >= 0) imgs[cur].classList.remove("on");
+    cur = k; load(k); load(k+1); imgs[k].classList.add("on");
+    cap.textContent = F[k].c; num.textContent = "Step " + (k+1) + " of " + F.length;
+    [].forEach.call(dots.children, function(d, j){ d.classList.toggle("on", j === k); });
+    tap.classList.remove("go"); tap.style.opacity = 0; clearTimeout(tapTimer); clearTimeout(timer);
+    var t = F[k].t, dwell = Math.max(3400, F[k].c.length * 55);
+    if (t){
+      tap.style.left = t[0] + "%"; tap.style.top = t[1] + "%";
+      tapTimer = setTimeout(function(){ void tap.offsetWidth; tap.classList.add("go"); }, reduce ? 0 : dwell - 1300);
+    }
+    if (playing) timer = setTimeout(function(){ go(cur + 1); }, dwell);
+  }
+  function setPlay(p){ playing = p; play.textContent = p ? "Pause" : "Play"; clearTimeout(timer); if (p) timer = setTimeout(function(){ go(cur + 1); }, 2200); }
+  play.onclick = function(){ setPlay(!playing); };
+  document.getElementById("w-next").onclick = function(){ setPlay(false); go(cur + 1, true); };
+  document.getElementById("w-prev").onclick = function(){ setPlay(false); go(cur - 1, true); };
+  if (reduce) play.textContent = "Play";
+  go(0);
+})();
+</script>
 </body>
 </html>
