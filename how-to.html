@@ -83,12 +83,12 @@
       <button type="button" id="w-prev" aria-label="Previous step">&#8592; Back</button>
       <button type="button" class="main" id="w-play">Pause</button>
       <button type="button" id="w-next" aria-label="Next step">Next &#8594;</button>
-      <button type="button" id="w-voice" aria-pressed="false">&#128264; Voice: off</button>
+      <button type="button" id="w-voice" aria-pressed="false">&#128266; Turn voice on</button>
     </div>
     <div class="dots" id="w-dots"></div>
   </div>
 </div>
-<p class="wnote">The finger shows where to tap. Tap Voice to hear each step out loud. Voice by <a href="https://elevenlabs.io" rel="noopener">ElevenLabs</a>. Example missions shown; Mission alerts is in the phone apps.</p>
+<p class="wnote">The finger shows where to tap. Tap Turn voice on to hear each step out loud. Voice by <a href="https://elevenlabs.io" rel="noopener">ElevenLabs</a>. Example missions shown; Mission alerts is in the phone apps.</p>
 
 <h2 id="get">Get the app</h2>
 <div class="two">
@@ -248,7 +248,7 @@
   document.getElementById("w-next").onclick = function(){ playing = false; play.textContent = "Play"; go(cur + 1); };
   document.getElementById("w-prev").onclick = function(){ playing = false; play.textContent = "Play"; go(cur - 1); };
   vbtn.onclick = function(){
-    voiceOn = !voiceOn; vbtn.setAttribute("aria-pressed", voiceOn); vbtn.innerHTML = voiceOn ? "&#128266; Voice: on" : "&#128264; Voice: off";
+    voiceOn = !voiceOn; vbtn.setAttribute("aria-pressed", voiceOn); vbtn.innerHTML = voiceOn ? "&#128263; Turn voice off" : "&#128266; Turn voice on";
     playing = true; play.textContent = "Pause"; go(voiceOn ? 0 : cur);
   };
   if (reduce) play.textContent = "Play";
