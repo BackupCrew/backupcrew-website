@@ -83,7 +83,7 @@
     <div class="dots" id="w-dots"></div>
   </div>
 </div>
-<p class="wnote">The finger shows where to tap. Tap Voice to hear each step read out loud. Example missions shown; Mission alerts is in the phone apps.</p>
+<p class="wnote">The finger shows where to tap. Tap Voice to hear each step out loud. Voice by <a href="https://elevenlabs.io" rel="noopener">ElevenLabs</a>. Example missions shown; Mission alerts is in the phone apps.</p>
 
 <h2 id="get">Get the app</h2>
 <div class="two">
@@ -191,25 +191,17 @@
 </main>
 <script>
 (function(){
-  var F = [{"i": "howto/anim/01-home.webp", "c": "Open the app and tap Active missions to see who needs backup.", "t": [73.6, 50.0]}, {"i": "howto/anim/02-missions.webp", "c": "Pick a mission and tap the link. It takes you out of Backup Crew to the real post.", "t": [50.0, 50.1]}, {"i": "howto/anim/03-post.webp", "c": "Leave a supportive comment on the post. Talk about the post, never the bullies.", "t": [91.9, 93.4]}, {"i": "howto/anim/04-back.webp", "c": "Come back to Backup Crew and tap I commented on the post.", "t": [36.9, 49.9]}, {"i": "howto/anim/05-counted.webp", "c": "Your comment counts. The crew number goes up and you earn toward your next rank.", "t": null}, {"i": "howto/anim/06-needwords.webp", "c": "Not sure what to say? Tap Need words? on any mission.", "t": [25.3, 50.0]}, {"i": "howto/anim/07-words.webp", "c": "Copy a suggestion, or tap Another for a new one.", "t": [40.0, 54.1]}, {"i": "howto/anim/08a-form.webp", "c": "See someone being bullied? Tap Call in backup, paste the post link and pick the platform.", "t": [50.0, 38.1]}, {"i": "howto/anim/08b-level.webp", "c": "Pick how bad it is. The worse the bullying, the bigger the crew member who shows up.", "t": [50.0, 50.0]}, {"i": "howto/anim/08-call.webp", "c": "Add a few words about what is going on (no names), then tap Call in backup.", "t": [50.0, 50.0]}, {"i": "howto/anim/09-review.webp", "c": "A moderator checks every post before it goes live. No names or personal info, ever.", "t": null}, {"i": "howto/anim/10-alerts.webp", "c": "In the app, turn on Mission alerts to get a notification when someone needs backup.", "t": [50.0, 49.9]}, {"i": "howto/anim/11-on.webp", "c": "You are all set. Thanks for having their back!", "t": null}];
+  var F = [{"i": "howto/anim/01-home.webp", "c": "Listen up, recruit! Open the app and tap Active missions to see who needs backup.", "t": [73.6, 50.0], "a": "howto/voice/01-home.mp3"}, {"i": "howto/anim/02-missions.webp", "c": "Pick a mission and tap the link. That takes you out of Backup Crew, straight to the real post.", "t": [50.0, 50.1], "a": "howto/voice/02-missions.mp3"}, {"i": "howto/anim/03-post.webp", "c": "Leave a supportive comment. Talk about the post. Never the bullies. That's an order!", "t": [91.9, 93.4], "a": "howto/voice/03-post.mp3"}, {"i": "howto/anim/04-back.webp", "c": "Mission done? Head back to Backup Crew and tap \"I commented on the post.\"", "t": [36.9, 49.9], "a": "howto/voice/04-back.mp3"}, {"i": "howto/anim/05-counted.webp", "c": "Outstanding! Your comment counts, and you're earning your next rank.", "t": null, "a": "howto/voice/05-counted.mp3"}, {"i": "howto/anim/06-needwords.webp", "c": "Not sure what to say? Tap \"Need words?\" for backup of your own.", "t": [25.3, 50.0], "a": "howto/voice/06-needwords.mp3"}, {"i": "howto/anim/07-words.webp", "c": "Copy a suggestion, or tap Another for a fresh one.", "t": [40.0, 54.1], "a": "howto/voice/07-words.mp3"}, {"i": "howto/anim/08a-form.webp", "c": "Spot someone getting bullied? Tap Call in backup, paste the post link, and pick the platform.", "t": [50.0, 38.1], "a": "howto/voice/08a-form.mp3"}, {"i": "howto/anim/08b-level.webp", "c": "Pick how bad it is. The worse it gets, the bigger the crew member who shows up.", "t": [50.0, 50.0], "a": "howto/voice/08b-level.mp3"}, {"i": "howto/anim/08-call.webp", "c": "Tell us what's going on. No names. Then tap Call in backup.", "t": [50.0, 50.0], "a": "howto/voice/08-call.mp3"}, {"i": "howto/anim/09-review.webp", "c": "A moderator checks every post before it goes live. No names or personal info, ever.", "t": null, "a": "howto/voice/09-review.mp3"}, {"i": "howto/anim/10-alerts.webp", "c": "Turn on Mission alerts, and you'll know the second someone needs backup.", "t": [50.0, 49.9], "a": "howto/voice/10-alerts.mp3"}, {"i": "howto/anim/11-on.webp", "c": "That's it, recruit. Welcome to the crew. Thanks for having their back!", "t": null, "a": "howto/voice/11-on.mp3"}];
   var scr = document.getElementById("w-screen"), tap = document.getElementById("w-tap"), fin = document.getElementById("w-finger"),
       cap = document.getElementById("w-cap"), num = document.getElementById("w-n"), play = document.getElementById("w-play"),
       dots = document.getElementById("w-dots"), vbtn = document.getElementById("w-voice");
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var synth = window.speechSynthesis, voice = null, voiceOn = false;
-  if (!synth || !window.SpeechSynthesisUtterance) vbtn.hidden = true;
-  function pickVoice(){
-    if (!synth) return; var vs = synth.getVoices().filter(function(v){ return /^en(-|_|$)/i.test(v.lang); });
-    var pref = ["Samantha","Google US English","Microsoft Aria","Microsoft Jenny","Microsoft Zira","Karen","Moira","Daniel"];
-    for (var a = 0; a < pref.length; a++) for (var b = 0; b < vs.length; b++) if (vs[b].name.indexOf(pref[a]) === 0) { voice = vs[b]; return; }
-    voice = vs.filter(function(v){ return /en-US/i.test(v.lang); })[0] || vs[0] || null;
-  }
-  if (synth){ pickVoice(); if (synth.addEventListener) synth.addEventListener("voiceschanged", pickVoice); }
+  var voiceOn = false, audio = new Audio(); audio.preload = "auto";
   var imgs = F.map(function(f, k){ var im = document.createElement("img"); im.alt = f.c; im.decoding = "async"; if (k < 2) im.src = f.i; scr.insertBefore(im, tap); return im; });
   F.forEach(function(f, k){ var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Step " + (k+1)); d.onclick = function(){ setPlay(false); go(k); }; dots.append(d); });
   var cur = -1, timers = [], playing = !reduce, token = 0;
   function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
-  function clearAll(){ timers.forEach(clearTimeout); timers = []; if (synth) synth.cancel(); }
+  function clearAll(){ timers.forEach(clearTimeout); timers = []; audio.onended = null; audio.pause(); }
   function load(k){ if (F[k] && !imgs[k].src) imgs[k].src = F[k].i; }
   function doTap(){ fin.classList.remove("press"); tap.classList.remove("go"); void tap.offsetWidth; fin.classList.add("press"); tap.classList.add("go"); }
   function go(k){
@@ -225,12 +217,12 @@
       fin.classList.add("show"); fin.style.left = t[0] + "%"; fin.style.top = t[1] + "%";
     } else fin.classList.remove("show");
     if (voiceOn){
-      var u = new SpeechSynthesisUtterance(F[k].c.replace(/Need words\?/g, "Need words")); if (voice) u.voice = voice; u.rate = 1; u.lang = voice ? voice.lang : "en-US";
-      var done = false, est = Math.max(3000, F[k].c.length * 75);
-      var next = function(){ if (done || my !== token) return; done = true; if (t) doTap(); if (playing) later(function(){ if (my === token) go(cur + 1); }, t ? 1300 : 700); };
-      u.onend = next; later(next, est + 2500);
-      if (t) later(function(){ if (my === token) doTap(); }, Math.min(est * 0.6, 3500));
-      synth.speak(u);
+      var done = false;
+      var next = function(){ if (done || my !== token) return; done = true; if (t) doTap(); if (playing) later(function(){ if (my === token) go(cur + 1); }, t ? 1100 : 600); };
+      audio.src = F[k].a; audio.currentTime = 0;
+      audio.onended = next;
+      audio.onloadedmetadata = function(){ if (my !== token) return; var d = (audio.duration || 4) * 1000; if (t) later(function(){ if (my === token) doTap(); }, Math.max(600, d * 0.55)); later(next, d + 2500); };
+      var pr = audio.play(); if (pr && pr.catch) pr.catch(function(){ later(next, dwell); });
     } else {
       if (t) later(doTap, reduce ? 0 : dwell - 1300);
       if (playing) later(function(){ go(cur + 1); }, dwell);
@@ -242,7 +234,7 @@
   document.getElementById("w-prev").onclick = function(){ playing = false; play.textContent = "Play"; go(cur - 1); };
   vbtn.onclick = function(){
     voiceOn = !voiceOn; vbtn.setAttribute("aria-pressed", voiceOn); vbtn.innerHTML = voiceOn ? "&#128266; Voice: on" : "&#128264; Voice: off";
-    if (voiceOn){ pickVoice(); playing = true; play.textContent = "Pause"; go(cur); } else { if (synth) synth.cancel(); go(cur); }
+    playing = true; play.textContent = "Pause"; go(voiceOn ? 0 : cur);
   };
   if (reduce) play.textContent = "Play";
   go(0);
