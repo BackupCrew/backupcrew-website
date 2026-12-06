@@ -77,7 +77,8 @@ html[data-theme="dark"] .nightbtn{background:#EAEEFA;color:#0F1426;border-color:
 </style>
 </head>
 <body>
-<div class="nightrow"><button type="button" class="nightbtn" id="nightbtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="nightlbl">Night ops: off</span></button></div>
+<style>.homebar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(20px, calc(50% - 430px));background:rgba(242,245,251,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #E1E6F2}.homebar a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#18203A;background:#fff;border:2px solid #18203A;border-radius:999px;padding:8px 14px}.homebar a:hover{background:#18203A;color:#fff}.homebar img{width:22px;height:22px;border-radius:6px}html[data-theme="dark"] .homebar{background:rgba(15,20,38,.92);border-color:#2A3452}html[data-theme="dark"] .homebar a{background:#182037;color:#EAEEFA;border-color:#EAEEFA}</style>
+<nav class="homebar" aria-label="Site"><a href="/"><img src="icon-192.png" alt="">&#8592; Home</a><button type="button" class="nightbtn" id="nightbtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="nightlbl">Night ops: off</span></button></nav>
 <script>(function(){var b=document.getElementById("nightbtn"),l=document.getElementById("nightlbl");function sync(){var on=document.documentElement.getAttribute("data-theme")==="dark";b.setAttribute("aria-pressed",on);l.textContent=on?"Night ops: on":"Night ops: off"}sync();b.onclick=function(){var on=document.documentElement.getAttribute("data-theme")!=="dark";document.documentElement.setAttribute("data-theme",on?"dark":"light");try{localStorage.setItem("kc-night",on?"1":"0")}catch(e){}sync()}})();</script>
 
 <main>
@@ -272,7 +273,5 @@ html[data-theme="dark"] .nightbtn{background:#EAEEFA;color:#0F1426;border-color:
   go(0);
 })();
 </script>
-<style>.sitetabs{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 32px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#fff;border:1px solid #E1E6F2;border-radius:20px;padding:6px;box-shadow:0 8px 30px rgba(16,22,42,.14);z-index:50;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.sitetabs a{border-radius:14px;color:#5B6584;display:grid;justify-items:center;gap:3px;padding:8px 4px;font-size:13px;font-weight:700;line-height:1.2;text-decoration:none}.sitetabs a:hover{background:#18203A;color:#fff}.sitetabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}body{padding-bottom:96px}</style>
-<nav class="sitetabs" aria-label="Pages"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="/#backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 9v6M9 12h6"/></svg>Call in backup</a><a href="/#missions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Active missions</a></nav>
 </body>
 </html>
