@@ -1410,20 +1410,25 @@ dialog.words{border:0;border-radius:18px;padding:18px;width:min(420px,calc(100% 
     if (snd) snd.addEventListener("click", function(e){ e.stopPropagation(); vid.muted = !vid.muted; snd.innerHTML = vid.muted ? "&#128266; Sound on" : "&#128263; Sound off"; if (vid.paused) vid.play(); });
     box.addEventListener("click", finish);
     var rp = $("intro-rep");
-    if (rp) rp.addEventListener("click", function(e){ e.stopPropagation(); var m = vid.muted; start(); if (snd && !m){ vid.muted = false; snd.innerHTML = "&#128263; Sound off"; } });
-    function start(){
+    if (rp) rp.addEventListener("click", function(e){ e.stopPropagation(); var m = vid.muted; start(!m); });
+    function start(withSound){
       t.forEach(clearTimeout); t = []; done = false; usedVideo = false; usedCss = false;
       box.classList.remove("out", "v", "ready"); box.hidden = false; if (cap){ cap.classList.remove("in"); capNow = -1; }
       $("intro-row").replaceChildren(); $("intro-ban").classList.remove("in"); $("intro-ttl").classList.remove("in"); vid.classList.remove("in");
       var ban = document.querySelector("figure.banner img");
       if (ban) $("intro-ban").style.backgroundImage = "url(" + ban.src + ")";
-      if (snd){ vid.muted = true; snd.innerHTML = "&#128266; Sound on"; }
+      // browsers only allow sound after a tap: "Watch the intro" and the banner start it with sound
+      if (snd){ vid.muted = !withSound; snd.innerHTML = withSound ? "&#128263; Sound off" : "&#128266; Sound on"; }
       try { vid.currentTime = 0; } catch {}
-      try { var pr = vid.play(); if (pr && pr.catch) pr.catch(cssIntro); } catch (e) { cssIntro(); }
+      try { var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){
+        if (vid.muted) return cssIntro();
+        vid.muted = true; if (snd) snd.innerHTML = "&#128266; Sound on";
+        var p2 = vid.play(); if (p2 && p2.catch) p2.catch(cssIntro);
+      }); } catch (e) { cssIntro(); }
       t.push(setTimeout(function(){ if (!usedVideo) cssIntro(); }, 2500));
     }
-    if ($("go-intro")) $("go-intro").onclick = start;
-    var fig = document.querySelector("figure.banner"); if (fig){ fig.style.cursor = "pointer"; fig.title = "Watch the intro"; fig.addEventListener("click", start); }
+    if ($("go-intro")) $("go-intro").onclick = function(){ start(true); };
+    var fig = document.querySelector("figure.banner"); if (fig){ fig.style.cursor = "pointer"; fig.title = "Watch the intro"; fig.addEventListener("click", function(){ start(true); }); }
     var seen = false; try { seen = sessionStorage.getItem("kc-intro") === "1"; sessionStorage.setItem("kc-intro", "1"); } catch {}
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!seen && !reduce) start();
